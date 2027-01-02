@@ -11,8 +11,10 @@ from bot.ml_agent import makennEvaluator
 app = FastAPI(title="Stockfishn't API")
 
 # load trained RL checkpoints before startup
-nnEval = makennEvaluator("checkpoints/v1Supervised.pth")
-bot = MinimaxBot(depth=3, eval_fn=nnEval)
+nnEval = makennEvaluator(
+    "checkpoints/v1Supervised.pth"
+)  # v1 is currently better (probs due to small sample size and depth) than v2, so we keep this up as the default
+bot = MinimaxBot(depth=4, eval_fn=nnEval)
 
 app.mount("/static", StaticFiles(directory="web/static"), name="static")
 
